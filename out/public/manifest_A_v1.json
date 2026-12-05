@@ -1,0 +1,239 @@
+{
+  "program_id": "program-A-v1",
+  "lesson_id": "lesson-onsite-A",
+  "slot_fingerprint": "1bd8aa35be1d2c00",
+  "strategy": "preserve",
+  "placements": [
+    {
+      "dest_beat": 1,
+      "source_beat": 1,
+      "component": "PUBLIC.lesson-onsite-A.b1",
+      "stems": [
+        "own_mask_0",
+        "own_mask_1",
+        "own_mask_2",
+        "own_mask_3",
+        "own_mask_4",
+        "own_mask_5"
+      ],
+      "license": {
+        "component": "PUBLIC.lesson-onsite-A.b1",
+        "holder": "lesson-onsite-A",
+        "terms": "shared public courseware (public-domain mask template)",
+        "status": "public",
+        "scope": "public chord at source beat 1",
+        "revision": 0,
+        "note": ""
+      }
+    },
+    {
+      "dest_beat": 3,
+      "source_beat": 3,
+      "component": "PUBLIC.lesson-onsite-A.b3",
+      "stems": [
+        "own_mask_0",
+        "own_mask_1",
+        "own_mask_2",
+        "own_mask_3",
+        "own_mask_4",
+        "own_mask_5"
+      ],
+      "license": {
+        "component": "PUBLIC.lesson-onsite-A.b3",
+        "holder": "lesson-onsite-A",
+        "terms": "shared public courseware (public-domain mask template)",
+        "status": "public",
+        "scope": "public chord at source beat 3",
+        "revision": 0,
+        "note": ""
+      }
+    },
+    {
+      "dest_beat": 8,
+      "source_beat": 8,
+      "component": "PUBLIC.lesson-onsite-A.b8",
+      "stems": [
+        "own_mask_0",
+        "own_mask_1",
+        "own_mask_2",
+        "own_mask_3",
+        "own_mask_4",
+        "own_mask_5"
+      ],
+      "license": {
+        "component": "PUBLIC.lesson-onsite-A.b8",
+        "holder": "lesson-onsite-A",
+        "terms": "shared public courseware (public-domain mask template)",
+        "status": "public",
+        "scope": "public chord at source beat 8",
+        "revision": 0,
+        "note": ""
+      }
+    },
+    {
+      "dest_beat": 9,
+      "source_beat": 9,
+      "component": "PUBLIC.lesson-onsite-A.b9",
+      "stems": [
+        "own_mask_0",
+        "own_mask_1",
+        "own_mask_2",
+        "own_mask_3",
+        "own_mask_4",
+        "own_mask_5"
+      ],
+      "license": {
+        "component": "PUBLIC.lesson-onsite-A.b9",
+        "holder": "lesson-onsite-A",
+        "terms": "shared public courseware (public-domain mask template)",
+        "status": "public",
+        "scope": "public chord at source beat 9",
+        "revision": 0,
+        "note": ""
+      }
+    },
+    {
+      "dest_beat": 10,
+      "source_beat": 10,
+      "component": "PUBLIC.lesson-onsite-A.b10",
+      "stems": [
+        "own_mask_0",
+        "own_mask_1",
+        "own_mask_2",
+        "own_mask_3",
+        "own_mask_4",
+        "own_mask_5"
+      ],
+      "license": {
+        "component": "PUBLIC.lesson-onsite-A.b10",
+        "holder": "lesson-onsite-A",
+        "terms": "shared public courseware (public-domain mask template)",
+        "status": "public",
+        "scope": "public chord at source beat 10",
+        "revision": 0,
+        "note": ""
+      }
+    },
+    {
+      "dest_beat": 11,
+      "source_beat": 11,
+      "component": "PUBLIC.lesson-onsite-A.b11",
+      "stems": [
+        "own_mask_0",
+        "own_mask_1",
+        "own_mask_2",
+        "own_mask_3",
+        "own_mask_4",
+        "own_mask_5"
+      ],
+      "license": {
+        "component": "PUBLIC.lesson-onsite-A.b11",
+        "holder": "lesson-onsite-A",
+        "terms": "shared public courseware (public-domain mask template)",
+        "status": "public",
+        "scope": "public chord at source beat 11",
+        "revision": 0,
+        "note": ""
+      }
+    }
+  ],
+  "rests": [
+    0,
+    2,
+    4,
+    5,
+    6,
+    7,
+    12,
+    13,
+    14,
+    15
+  ],
+  "wav_sha256": "b45a28bf7ee4e3a759772ea6fc706fef882cfe3b4f0363a30f09544130a2f725",
+  "norm_gain": 0.29427879814327507,
+  "registry_revision": 9,
+  "license_snapshot": {
+    "NOISE.lesson-onsite-A": {
+      "component": "NOISE.lesson-onsite-A",
+      "holder": "lesson-onsite-A",
+      "terms": "restricted courseware -- not for public release",
+      "status": "restricted",
+      "scope": "synthetic room noise",
+      "revision": 0,
+      "note": ""
+    },
+    "PRIVATE.lesson-onsite-A.A": {
+      "component": "PRIVATE.lesson-onsite-A.A",
+      "holder": "lesson-onsite-A",
+      "terms": "restricted courseware -- not for public release",
+      "status": "restricted",
+      "scope": "own private pattern (this class)",
+      "revision": 0,
+      "note": ""
+    },
+    "PRIVATE.lesson-onsite-A.B": {
+      "component": "PRIVATE.lesson-onsite-A.B",
+      "holder": "lesson-onsite-A",
+      "terms": "restricted courseware -- not for public release",
+      "status": "restricted",
+      "scope": "third-party private (other class)",
+      "revision": 0,
+      "note": ""
+    },
+    "PUBLIC.lesson-onsite-A.b1": {
+      "component": "PUBLIC.lesson-onsite-A.b1",
+      "holder": "lesson-onsite-A",
+      "terms": "shared public courseware (public-domain mask template)",
+      "status": "public",
+      "scope": "public chord at source beat 1",
+      "revision": 0,
+      "note": ""
+    },
+    "PUBLIC.lesson-onsite-A.b10": {
+      "component": "PUBLIC.lesson-onsite-A.b10",
+      "holder": "lesson-onsite-A",
+      "terms": "shared public courseware (public-domain mask template)",
+      "status": "public",
+      "scope": "public chord at source beat 10",
+      "revision": 0,
+      "note": ""
+    },
+    "PUBLIC.lesson-onsite-A.b11": {
+      "component": "PUBLIC.lesson-onsite-A.b11",
+      "holder": "lesson-onsite-A",
+      "terms": "shared public courseware (public-domain mask template)",
+      "status": "public",
+      "scope": "public chord at source beat 11",
+      "revision": 0,
+      "note": ""
+    },
+    "PUBLIC.lesson-onsite-A.b3": {
+      "component": "PUBLIC.lesson-onsite-A.b3",
+      "holder": "lesson-onsite-A",
+      "terms": "shared public courseware (public-domain mask template)",
+      "status": "public",
+      "scope": "public chord at source beat 3",
+      "revision": 0,
+      "note": ""
+    },
+    "PUBLIC.lesson-onsite-A.b8": {
+      "component": "PUBLIC.lesson-onsite-A.b8",
+      "holder": "lesson-onsite-A",
+      "terms": "shared public courseware (public-domain mask template)",
+      "status": "public",
+      "scope": "public chord at source beat 8",
+      "revision": 0,
+      "note": ""
+    },
+    "PUBLIC.lesson-onsite-A.b9": {
+      "component": "PUBLIC.lesson-onsite-A.b9",
+      "holder": "lesson-onsite-A",
+      "terms": "shared public courseware (public-domain mask template)",
+      "status": "public",
+      "scope": "public chord at source beat 9",
+      "revision": 0,
+      "note": ""
+    }
+  },
+  "created_session": "morning-rehearsal"
+}

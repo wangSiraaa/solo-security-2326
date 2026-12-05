@@ -9,7 +9,7 @@ import struct
 import tempfile
 import unittest
 
-from sonic_lab import estimate, model, pipeline, schedule, simulator, signals
+from sonic_lab import estimate, model, pipeline, public_program, schedule, simulator, signals
 from sonic_lab.model import (
     BIAS_FIXED_DB, L_MASK_DB, L_PRIV_DB, LEGAL_CONFIGS, N_BEATS, NOISE_DB,
     RESP_ERROR_DB, TAIL_LONG, TAIL_SHORT, TAU_LEAK_DB, TAU_OWN_DB,
@@ -162,6 +162,88 @@ class TestAudio(unittest.TestCase):
                 self.assertLessEqual(max(abs(v) for v in x), 1.0)
                 # not silent
                 self.assertGreater(max(abs(v) for v in x), 0.1)
+
+
+class TestPublicProgram(unittest.TestCase):
+    """Public re-cut: traceable stems, licences, as-sent, gating."""
+
+    def setUp(self):
+        self.plan = pipeline.plan_lesson("onsite", band_pairs=[(4, 5)])
+        self.src = public_program.lesson_source(self.plan, "lesson-A")
+        self.reg = public_program.LicenseRegistry()
+        self.reg.register_lesson(self.src.lesson_id, self.src.public_beats)
+
+    def test_raw_mix_is_not_a_public_substitute(self):
+        # the delivered mix carries the OTHER class's private stem audibly
+        audit = public_program.mixed_file_is_public(self.src.stems["mix"],
+                                                    self.src)
+        self.assertFalse(audit["usable_as_public"])
+        self.assertTrue(audit["carries_neighbour_private"])
+
+    def test_public_program_reads_only_public_stems(self):
+        wav, man, _ = public_program.build_public_program(self.src, self.reg)
+        allowed = {"own_mask_%d" % f for f in range(public_program.NB)}
+        for p in man.placements:
+            self.assertTrue(set(p.stems) <= allowed)
+        # every audible beat traces back to a placement
+        v = public_program.verify_as_sent(self.src, man, wav)
+        self.assertTrue(v["ok"])
+        # private source beats are silent in the public timeline
+        for b in self.src.priv_beats:
+            ms = signals.mean_square(wav, b * public_program.BEATLEN,
+                                     public_program.BEATLEN)
+            self.assertLess(ms, public_program.AUDIBLE_RMS ** 2)
+
+    def test_preserve_keeps_each_public_beat_in_place(self):
+        _, man, _ = public_program.build_public_program(
+            self.src, self.reg, strategy="preserve")
+        self.assertEqual([(p.dest_beat, p.source_beat) for p in man.placements],
+                         [(b, b) for b in self.src.public_beats])
+        self.assertTrue(public_program.check_promise(self.src, man)["promise_met"])
+
+    def test_withdrawal_blocks_old_link_but_archive_still_verifies(self):
+        wav, man, _ = public_program.build_public_program(self.src, self.reg)
+        page = public_program.PlaybackPage("page", man)
+        self.assertEqual(public_program.serve(page, self.reg, self.src,
+                                              wav)["status"], "live")
+        comp = "PUBLIC.%s.b10" % self.src.lesson_id
+        self.reg.revoke(comp, "clearance pulled")
+        after = public_program.serve(page, self.reg, self.src, wav)
+        self.assertEqual(after["status"], "blocked")
+        self.assertFalse(after["url_active"])
+        self.assertIn(comp, after["blocked_components"])
+        # the archived copy is still truthfully verifiable as-sent
+        self.assertTrue(after["as_sent"]["ok"])
+
+    def test_recut_uses_only_still_licensed_components(self):
+        self.reg.revoke("PUBLIC.%s.b10" % self.src.lesson_id, "pulled")
+        wav, man, _ = public_program.build_public_program(
+            self.src, self.reg, strategy="rearrange")
+        used = set(man.used_components())
+        self.assertNotIn("PUBLIC.%s.b10" % self.src.lesson_id, used)
+        v = public_program.verify_as_sent(self.src, man, wav)
+        self.assertTrue(v["ok"])
+        self.assertTrue(public_program.check_promise(self.src, man)["promise_met"])
+
+    def test_downstream_revoke_kills_url_keeps_archive(self):
+        wav, man, _ = public_program.build_public_program(self.src, self.reg)
+        page = public_program.PlaybackPage("page", man)
+        page.disable("downstream authority revoked")
+        out = public_program.serve(page, self.reg, self.src, wav)
+        self.assertEqual(out["status"], "withdrawn")
+        self.assertFalse(out["url_active"])
+        self.assertIsNone(out["released_sha256"])
+        self.assertTrue(out["as_sent"]["ok"])
+
+    def test_manifest_hash_survives_wav_roundtrip(self):
+        wav, man, _ = public_program.build_public_program(self.src, self.reg)
+        with tempfile.TemporaryDirectory() as d:
+            path = os.path.join(d, "x.wav")
+            signals.write_wav(path, wav)
+            reopened = signals.read_wav(path)
+        v = public_program.verify_as_sent(self.src, man, reopened)
+        self.assertTrue(v["hash_ok"])
+        self.assertTrue(v["reconstruction_ok"])
 
 
 if __name__ == "__main__":

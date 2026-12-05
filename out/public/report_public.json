@@ -1,0 +1,203 @@
+{
+  "source": {
+    "lesson_id": "lesson-onsite-A",
+    "seat": "A1",
+    "slot_fingerprint": "1bd8aa35be1d2c00",
+    "config": [
+      "sealed",
+      "sealed"
+    ],
+    "seats": [
+      "A1",
+      "B1"
+    ],
+    "public_beats": [
+      1,
+      3,
+      8,
+      9,
+      10,
+      11
+    ],
+    "private_beats": [
+      0,
+      2
+    ],
+    "priv_band": {
+      "A": 4,
+      "B": 5
+    }
+  },
+  "raw_mix_audit": {
+    "carries_neighbour_private": true,
+    "audible_leaks": [
+      {
+        "beat": 8,
+        "nb_priv_rms": 0.0288
+      },
+      {
+        "beat": 10,
+        "nb_priv_rms": 0.0288
+      }
+    ],
+    "usable_as_public": false
+  },
+  "phase1_full_licence": {
+    "strategy": "preserve",
+    "placements": [
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        10,
+        10
+      ],
+      [
+        11,
+        11
+      ]
+    ],
+    "rests": [
+      0,
+      2,
+      4,
+      5,
+      6,
+      7,
+      12,
+      13,
+      14,
+      15
+    ],
+    "audible": [
+      1,
+      3,
+      8,
+      9,
+      10,
+      11
+    ],
+    "promise": {
+      "required_public_beats": [
+        1,
+        3,
+        8,
+        9,
+        10,
+        11
+      ],
+      "covered_public_beats": [
+        1,
+        3,
+        8,
+        9,
+        10,
+        11
+      ],
+      "missing": [],
+      "restricted_read": [],
+      "promise_met": true
+    },
+    "as_sent_ok": true,
+    "page_status": "live",
+    "url_active": true
+  },
+  "withdrawn_component": "PUBLIC.lesson-onsite-A.b10",
+  "phase2_old_link_after_withdrawal": {
+    "status": "blocked",
+    "url_active": false,
+    "blocked_components": [
+      "PUBLIC.lesson-onsite-A.b10"
+    ],
+    "archive_still_verifies": true
+  },
+  "phase2_recut": {
+    "strategy": "rearrange",
+    "placements": [
+      [
+        1,
+        1
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        9,
+        9
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        1
+      ]
+    ],
+    "used_components": [
+      "PUBLIC.lesson-onsite-A.b1",
+      "PUBLIC.lesson-onsite-A.b3",
+      "PUBLIC.lesson-onsite-A.b8",
+      "PUBLIC.lesson-onsite-A.b9",
+      "PUBLIC.lesson-onsite-A.b11",
+      "PUBLIC.lesson-onsite-A.b1"
+    ],
+    "audible": [
+      1,
+      3,
+      8,
+      9,
+      10,
+      11
+    ],
+    "promise": {
+      "required_public_beats": [
+        1,
+        3,
+        8,
+        9,
+        10,
+        11
+      ],
+      "covered_public_beats": [
+        1,
+        3,
+        8,
+        9,
+        10,
+        11
+      ],
+      "missing": [],
+      "restricted_read": [],
+      "promise_met": true
+    },
+    "as_sent_ok": true,
+    "page_status": "live",
+    "url_active": true
+  },
+  "phase3_downstream_revoked": {
+    "status": "withdrawn",
+    "url_active": false,
+    "reason": "downstream publisher authority revoked",
+    "archive_still_verifies": true,
+    "released_sha256": null
+  }
+}

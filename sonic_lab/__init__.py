@@ -13,8 +13,11 @@ estimate  : auditor's test-tape -> per-band crosstalk UPPER bounds
 simulator : independent room simulator (2nd response set) -> 4-seat waveforms
 schedule  : beat grid, masking curve, contract evaluation, timetable solver
 pipeline  : orchestrates acceptance, both delivery modes, perturbations
+public_program : public-only re-cut with traceable stems, licences, as-sent
+             manifests, playback gating and withdrawal handling
 """
 
 __all__ = [
     "model", "signals", "estimate", "simulator", "schedule", "pipeline",
+    "public_program",
 ]
